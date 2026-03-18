@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAI Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'Caveat', cursive;
+  }
+
+  .page {
+    background: #fdf6e3;
+    width: 780px;
+    max-width: 100%;
+    padding: 60px 70px 70px 110px;
+    position: relative;
+    box-shadow: 3px 4px 20px rgba(0,0,0,0.25), -1px -1px 8px rgba(0,0,0,0.1);
+    border-radius: 2px;
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+
+  /* Ruled lines */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      transparent,
+      transparent 35px,
+      #c5d8f0 35px,
+      #c5d8f0 36px
+    );
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Red margin line */
+  .page::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 88px;
+    width: 2px;
+    background: rgba(220, 100, 100, 0.5);
+    pointer-events: none;
+  }
+
+  /* Coffee stain */
+  .stain {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(150,100,60,0.12) 0%, rgba(150,100,60,0.06) 50%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Spiral holes */
+  .holes {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 40px 0;
+    gap: 0;
+  }
+  .hole {
+    width: 18px;
+    height: 18px;
+    background: #e8e8e8;
+    margin-left: 8px;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.2);
+  }
+
+  h1.title {
+    font-size: 2.8em;
+    color: #1a3a5c;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.1;
+    position: relative;
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+
+  .underline-title {
+    width: 90%;
+    height: 3px;
+    background: #1a3a5c;
+    margin-bottom: 6px;
+    transform: rotate(-0.5deg);
+    border-radius: 2px;
+  }
+
+  .subtitle {
+    font-size: 1.1em;
+    color: #888;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .star-bullet {
+    color: #e06c2e;
+    margin-right: 6px;
+    font-size: 1.1em;
+  }
+
+  .arrow {
+    color: #1a7a3c;
+    margin-right: 6px;
+    font-weight: 700;
+  }
+
+  .section {
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #c0392b;
+    display: inline-block;
+    margin-bottom: 6px;
+    position: relative;
+    transform: rotate(-0.5deg);
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background: #c0392b;
+    opacity: 0.5;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+
+  .note-line {
+    font-size: 1.25em;
+    color: #2c2c2c;
+    margin: 8px 0;
+    line-height: 1.45;
+    position: relative;
+  }
+
+  .indent {
+    padding-left: 28px;
+  }
+
+  .double-indent {
+    padding-left: 54px;
+  }
+
+  .highlight {
+    background: rgba(255, 220, 50, 0.55);
+    padding: 0 4px;
+    border-radius: 2px;
+  }
+
+  .blue-ink {
+    color: #1a3a8c;
+    font-weight: 600;
+  }
+
+  .red-ink {
+    color: #c0392b;
+    font-weight: 600;
+  }
+
+  .green-ink {
+    color: #1a7a3c;
+    font-weight: 600;
+  }
+
+  .circle-note {
+    border: 2px solid #c0392b;
+    border-radius: 50%;
+    padding: 2px 10px;
+    display: inline;
+    font-weight: 600;
+  }
+
+  .box {
+    border: 2.5px solid #1a3a5c;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin: 14px 0;
+    position: relative;
+    background: rgba(200, 220, 255, 0.12);
+    transform: rotate(0.3deg);
+  }
+
+  .box-label {
+    position: absolute;
+    top: -13px;
+    left: 14px;
+    background: #fdf6e3;
+    padding: 0 6px;
+    font-size: 1em;
+    color: #1a3a5c;
+    font-weight: 700;
+  }
+
+  .doodle-arrow {
+    font-size: 1.4em;
+    color: #e06c2e;
+    display: inline-block;
+    margin: 0 4px;
+  }
+
+  .sticky {
+    background: #fff9c4;
+    padding: 14px 18px;
+    margin: 18px 0;
+    transform: rotate(1.2deg);
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.15);
+    border-top: 4px solid #f9d73e;
+    font-size: 1.15em;
+    color: #3a3000;
+    line-height: 1.5;
+  }
+
+  .sticky2 {
+    background: #d4f8d4;
+    border-top: 4px solid #5cb85c;
+    transform: rotate(-0.8deg);
+  }
+
+  .divider {
+    border: none;
+    border-top: 2px dashed rgba(0,0,0,0.15);
+    margin: 22px 0;
+  }
+
+  .margin-note {
+    position: absolute;
+    left: -58px;
+    top: 0;
+    width: 50px;
+    font-size: 0.85em;
+    color: #8b6914;
+    transform: rotate(-90deg);
+    transform-origin: right center;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .vs-box {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin: 10px 0;
+  }
+
+  .vs-col {
+    flex: 1;
+    border: 2px solid #aaa;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 1.1em;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .vs-col.bad { border-color: #c0392b; background: rgba(255,200,200,0.2); }
+  .vs-col.good { border-color: #1a7a3c; background: rgba(200,255,200,0.2); }
+
+  .vs-label {
+    font-size: 0.9em;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .vs-label.bad { color: #c0392b; }
+  .vs-label.good { color: #1a7a3c; }
+
+  .vs-divider {
+    display: flex;
+    align-items: center;
+    padding-top: 30px;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #555;
+  }
+
+  .pg2 { margin-top: 20px; }
+
+  .lightning { font-size: 1.3em; }
+  .check { color: #1a7a3c; font-size: 1.1em; }
+  .cross { color: #c0392b; font-size: 1.1em; }
+
+  .date-line {
+    font-size: 1em;
+    color: #999;
+    margin-bottom: 20px;
+  }
+
+  .corner-fold {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 36px 36px;
+    border-color: transparent transparent #e0e0e0 transparent;
+  }
+  .corner-fold::after {
+    content: '';
+    position: absolute;
+    bottom: -36px;
+    right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 36px 36px 0 0;
+    border-color: #cccccc transparent transparent transparent;
+  }
+
+  .page-num {
+    text-align: right;
+    font-size: 1em;
+    color: #bbb;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="holes">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div>
+  </div>
+
+  <!-- coffee stain -->
+  <div class="stain" style="width:110px;height:110px;top:-20px;right:60px;"></div>
+  <div class="stain" style="width:60px;height:60px;bottom:140px;right:40px;opacity:0.7;"></div>
+
+  <div class="date-line">Goldfeder et al. (2026) &nbsp;·&nbsp; arXiv:2602.23643</div>
+
+  <h1 class="title">Superhuman Adaptable<br>Intelligence (SAI)</h1>
+  <div class="underline-title"></div>
+  <div class="subtitle">notes on the new North Star for AI research</div>
+
+  <!-- PROBLEM WITH AGI -->
+  <div class="section">
+    <div class="section-label">The Problem w/ AGI ⚠️</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> AGI = <span class="highlight">overloaded, poorly defined</span> — everyone means something diff.</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Most definitions treat <span class="blue-ink">human intelligence as the gold standard</span> → but humans aren't actually general!</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Moravec's Paradox: what's easy for us (walking) is hard for AI. What's hard for us (chess) is trivial for AI.</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> We only excel at tasks <span class="red-ink">evolutionarily relevant to survival</span> — that's NOT generality!</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Magnus Carlsen is "great" at chess only relative to humans. Vs. a computer, he's average. → Human-centric bias!</div>
+  </div>
+
+  <div class="sticky">
+    💡 <strong>Key Insight:</strong> Humans are <em>specialized adapters</em>, not general intelligences. We feel general because we can't perceive our own blind spots.
+  </div>
+
+  <!-- FAILURE MODES -->
+  <div class="section">
+    <div class="section-label">Why AGI definitions fail</div>
+    <div class="vs-box">
+      <div class="vs-col bad">
+        <div class="vs-label bad">❌ Not Consistent</div>
+        Calling anything human-level "general" is a contradiction — humans aren't general!
+      </div>
+      <div class="vs-divider">·</div>
+      <div class="vs-col bad">
+        <div class="vs-label bad">❌ Not Feasible</div>
+        "Do anything computable" → impossible with finite resources. No Free Lunch theorem!
+      </div>
+      <div class="vs-divider">·</div>
+      <div class="vs-col bad">
+        <div class="vs-label bad">❌ Not Assessable</div>
+        Performance-only defs have no clear metric — can't benchmark "everything"
+      </div>
+    </div>
+  </div>
+
+  <div class="corner-fold"></div>
+  <div class="page-num">— 1 —</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page pg2">
+  <div class="holes">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div>
+  </div>
+
+  <div class="stain" style="width:80px;height:80px;top:180px;right:30px;opacity:0.6;"></div>
+
+  <!-- SAI DEFINITION -->
+  <div class="section">
+    <div class="section-label">✦ SAI — The Definition</div>
+    <div class="box">
+      <div class="box-label">★ CORE DEFINITION ★</div>
+      <div class="note-line" style="font-size:1.35em; color:#1a3a5c; font-weight:700; line-height:1.5;">
+        SAI = intelligence capable of <span class="highlight">adapting to exceed humans</span> at any task humans can do, AND adapting to tasks <span class="highlight">outside</span> the human domain that have utility.
+      </div>
+    </div>
+
+    <div class="note-line indent"><span class="star-bullet">★</span> Focus is on <span class="green-ink">ADAPTATION SPEED</span>, not raw performance out-of-the-box</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Goes <span class="blue-ink">beyond human task domain</span> — includes things humans simply can't do</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Embraces <span class="red-ink">specialization</span> rather than fighting it</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> <span class="highlight">Measurable!</span> → metric = speed of acquiring new skills</div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- METRIC -->
+  <div class="section">
+    <div class="section-label">📏 The SAI Metric</div>
+    <div class="box" style="border-color:#1a7a3c; background:rgba(200,255,200,0.1);">
+      <div class="box-label" style="color:#1a7a3c;">METRIC</div>
+      <div class="note-line" style="font-size:1.3em; color:#1a3a2c; font-weight:700;">
+        How FAST can the agent learn a new task? <br>
+        <span style="font-size:0.85em; font-weight:400; color:#555;">↳ not a checklist of skills, but adaptation <em>dynamics</em></span>
+      </div>
+    </div>
+    <div class="note-line indent"><span class="arrow">→</span> Space of possible skills is unbounded → testing each one = Sisyphean 😅</div>
+    <div class="note-line indent"><span class="arrow">→</span> Don't benchmark against human baselines as final target — that's too limiting!</div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- WHY SPECIALIZATION WINS -->
+  <div class="section">
+    <div class="section-label">⚡ Why Specialization Wins</div>
+    <div class="note-line indent"><span class="check">✓</span> <span class="blue-ink">No Free Lunch theorem</span> — no single algorithm best for every problem</div>
+    <div class="note-line indent"><span class="check">✓</span> Multi-task learning → <span class="red-ink">negative transfer</span> when tasks compete for capacity</div>
+    <div class="note-line indent"><span class="check">✓</span> AlphaFold = proof: domain-specific focus → superhuman results</div>
+    <div class="note-line indent"><span class="check">✓</span> AI can target where humans are <em>systematically miscalibrated</em> (our cognitive biases!)</div>
+    <div class="note-line indent"><span class="check">✓</span> Even "general" models (LLMs) succeed via <span class="highlight">internal specialization</span></div>
+  </div>
+
+  <div class="sticky sticky2" style="font-size:1.2em;">
+    🧬 <strong>"The AI that folds our proteins should not be the AI that folds our laundry!"</strong>
+    <br><span style="font-size:0.85em;">— Goldfeder et al., 2026 (Key Insight)</span>
+  </div>
+
+  <div class="corner-fold"></div>
+  <div class="page-num">— 2 —</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page pg2">
+  <div class="holes">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div>
+  </div>
+
+  <div class="stain" style="width:90px;height:90px;top:-10px;right:120px;opacity:0.5;"></div>
+
+  <!-- HOW TO GET THERE -->
+  <div class="section">
+    <div class="section-label">🛠 How to Achieve SAI</div>
+
+    <div class="note-line indent"><span class="lightning">⚡</span> <span class="blue-ink">Self-Supervised Learning (SSL)</span></div>
+    <div class="note-line double-indent"><span class="arrow">→</span> No need for massive labeled datasets</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Learns from internal structure of any data</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> SSL has <span class="highlight">matched or exceeded supervised learning</span> even when labels ARE available!</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Fueled GPTs; reaching SOTA in most domains</div>
+
+    <div style="margin:14px 0"></div>
+
+    <div class="note-line indent"><span class="lightning">⚡</span> <span class="blue-ink">World Models</span></div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Learning in <em>embedding/latent space</em> not token space</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Enables simulation → planning → zero-shot adaptation</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Examples: Dreamer, Genie 2, JEPA architectures</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> "Pixels are not state" — latent repr captures dynamics!</div>
+
+    <div style="margin:14px 0"></div>
+
+    <div class="note-line indent"><span class="lightning">⚡</span> <span class="blue-ink">Diversity + Modularity</span></div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Brain = system of systems, not a monolith</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> No single architecture should "rule them all"</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Homogeneity (just LLMs) = local optima, not global!</div>
+    <div class="note-line double-indent"><span class="arrow">→</span> Autoregressive errors diverge <em>exponentially</em> with length 📉</div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- SAI VS AGI COMPARISON -->
+  <div class="section">
+    <div class="section-label">AGI vs. SAI — side by side</div>
+    <div class="vs-box">
+      <div class="vs-col bad">
+        <div class="vs-label bad">AGI ✗</div>
+        Human-centric benchmark<br>
+        "Do everything" out of the box<br>
+        Undefined / unmeasurable<br>
+        Fights specialization<br>
+        Often not feasible
+      </div>
+      <div class="vs-divider" style="font-size:2em; padding-top: 50px;">→</div>
+      <div class="vs-col good">
+        <div class="vs-label good">SAI ✓</div>
+        Beyond-human benchmark<br>
+        Focus on adaptation speed<br>
+        Measurable metric<br>
+        Embraces specialization<br>
+        Grounded &amp; feasible
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section">
+    <div class="section-label">💭 Why this matters for AI discourse</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Better language → better goals → <span class="highlight">faster progress</span></div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Prevents "AGI is here" hype from muddying the waters</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Opens door to AI exceeding us in domains we haven't even thought of</div>
+    <div class="note-line indent"><span class="star-bullet">★</span> Reduces polarization between doomers / utopians — gives concrete target</div>
+  </div>
+
+  <div class="sticky" style="transform:rotate(-0.5deg); font-size:1.1em;">
+    🔑 SAI = <strong>adaptable</strong> + <strong>superhuman</strong> + <strong>specialized</strong> + <strong>measurable</strong><br>
+    The task space for humans is tiny. AI can go way beyond. That's the point.
+  </div>
+
+  <div class="corner-fold"></div>
+  <div class="page-num">— 3 —</div>
+</div>
+
+</body>
+</html>
